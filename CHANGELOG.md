@@ -28,6 +28,7 @@ All notable changes to this project are recorded here.
 ### Fixed
 
 - `--crosswalk` loads JSON and YAML crosswalk files saved with a UTF-8 BOM (#275).
+- `regllm export --to vertex-gemini --split train` writes a README that does not reference the validation file it did not write.
 - `regllm export --to together` with `--split train` or `--split eval` writes a README that uses only the files it wrote (#256).
 - Negative numbers in text and Markdown inputs keep their minus signs, including after list and quote markers (#267).
 - User-supplied text, markdown and HTML files saved with a UTF-8 BOM keep their first provision (#246).
