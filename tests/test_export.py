@@ -296,6 +296,16 @@ def test_vertex_sft(records, tmp_path):
         assert set(roles) <= {"user", "model"} and roles[-1] == "model"
 
 
+@pytest.mark.parametrize("split", ["train", "eval", "all"])
+def test_vertex_sft_readme_uses_only_exported_splits(split, records, tmp_path):
+    out, _ = run(records, "vertex-gemini", tmp_path, split=split)
+    readme = (out / "README.md").read_text()
+    assert ('gcs_uri="gs://<bucket>/regllm/train.jsonl"' in readme) == (split != "eval")
+    assert ('gcs_uri="gs://<bucket>/regllm/validation.jsonl"' in readme) == (split != "train")
+    assert ("validation.jsonl" in readme) == (split != "train")
+    assert ("`--split all`" in readme) == (split != "all")
+
+
 def test_vertex_preference(records, tmp_path):
     out, _ = run(records, "vertex-gemini-preference", tmp_path)
     for row in rows(out / "train.jsonl"):
